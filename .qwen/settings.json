@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create *)",
+      "Bash(npm install)",
+      "Bash(npm run *)",
+      "Bash(rm *)",
+      "Bash(sleep *)",
+      "Bash(curl *)",
+      "Bash(npm uninstall *)",
+      "Bash(gh *)",
+      "Bash(git init)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
+    ]
+  },
+  "$version": 3
+}
