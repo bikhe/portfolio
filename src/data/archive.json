@@ -1,0 +1,90 @@
+[
+  {
+    "name": "solana-assistant",
+    "description": "voice assistant based on local wake word + api llm's",
+    "language": "Python",
+    "stars": 0,
+    "updated": "2026-11-02T08:21:02Z",
+    "url": "https://github.com/bikhe/solana-assistant"
+  },
+  {
+    "name": "gorkiycode-iitt",
+    "description": "",
+    "language": "Python",
+    "stars": 0,
+    "updated": "2026-10-27T16:30:24Z",
+    "url": "https://github.com/bikhe/gorkiycode-iitt"
+  },
+  {
+    "name": "ios-psyche",
+    "description": "port ios16 to mi12x",
+    "language": "Python",
+    "stars": 0,
+    "updated": "2026-10-26T09:01:45Z",
+    "url": "https://github.com/bikhe/ios-psyche"
+  },
+  {
+    "name": "letter",
+    "description": "full clone of ms word but on rust and opensource",
+    "language": "Rust",
+    "stars": 2,
+    "updated": "2026-10-25T11:15:18Z",
+    "url": "https://github.com/bikhe/letter"
+  },
+  {
+    "name": "neighbourhood_app",
+    "description": "client for roommate app writed on Flutter/Dart",
+    "language": "Dart",
+    "stars": 7,
+    "updated": "2026-10-22T09:10:14Z",
+    "url": "https://github.com/bikhe/neighbourhood_app"
+  },
+  {
+    "name": "IITT-fsp-lct",
+    "description": "",
+    "language": "",
+    "stars": 0,
+    "updated": "2026-10-07T20:37:58Z",
+    "url": "https://github.com/bikhe/IITT-fsp-lct"
+  },
+  {
+    "name": "ngieu_media",
+    "description": "task manager for ngieu media",
+    "language": "TypeScript",
+    "stars": 0,
+    "updated": "2026-10-05T12:25:39Z",
+    "url": "https://github.com/bikhe/ngieu_media"
+  },
+  {
+    "name": "mct",
+    "description": "",
+    "language": "Python",
+    "stars": 0,
+    "updated": "2026-09-21T17:48:11Z",
+    "url": "https://github.com/bikhe/mct"
+  },
+  {
+    "name": "max-to-tg_message",
+    "description": "max to telegram message bridge",
+    "language": "Python",
+    "stars": 0,
+    "updated": "2026-06-18T11:27:46Z",
+    "url": "https://github.com/bikhe/max-to-tg_message"
+  },
+  {
+    "name": "feedbackhub",
+    "description": "",
+    "language": "Python",
+    "stars": 2,
+    "updated": "2026-04-16T13:30:47Z",
+    "url": "https://github.com/bikhe/feedbackhub"
+  },
+  {
+    "name": "neighbourhood_server",
+    "description": "server for roommate app writed on python/fastapi",
+    "language": "Python",
+    "stars": 5,
+    "updated": "2026-04-16T13:30:37Z",
+    "url": "https://github.com/bikhe/neighbourhood_server"
+  }
+]

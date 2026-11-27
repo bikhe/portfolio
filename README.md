@@ -1,73 +1,66 @@
-# React + TypeScript + Vite
+# bikhe — портфолио
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Персональный сайт: кейсы, хакатоны, стек и архив репозиториев.
 
-Currently, two official plugins are available:
+**Стек:** React 19 · TypeScript · Vite · React Router · Motion · Lenis · CSS (без UI-библиотек).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Локально
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev        # http://127.0.0.1:5173
+npm run build      # tsc + vite build + 404.html
+npm run preview
+npm run lint
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Как устроено
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+src/
+  components/     HUD, boot-оверлей, ASCII-сцена, магнитные кнопки
+  pages/          Home, Work (кейс), Archive, Desktop (пасхалка), 404
+  data/           контент: проекты, стек, достижения, снапшот архива
+  lib/            Lenis, scroll-менеджер
+  styles/         токены, база, layout, страницы
+scripts/
+  fetch-archive.mjs   снапшот GitHub-репозиториев (кэш 24 ч)
+  postbuild.mjs       dist/404.html + .nojekyll
+.github/workflows/
+  deploy.yml          сборка и деплой на GitHub Pages + суточный крон
+```
+
+### Архив
+
+`src/data/archive.json` — снапшот публичных репозиториев. Обновляется на сборке
+(`prebuild` → `scripts/fetch-archive.mjs`), в CI — раз в сутки по крону.
+Если GitHub API недоступен, используется последний снапшот.
+
+### Роутинг на GitHub Pages
+
+GitHub Pages не умеет SPA-fallback, поэтому `postbuild` копирует `index.html`
+в `404.html`. Прямой заход на `/work/letter` отдаёт 404-статус, но приложение
+рендерится по тому же URL.
+
+### Базовый путь
+
+`vite.config.ts` вычисляет `base` из `GITHUB_REPOSITORY`:
+
+- репозиторий `bikhe.github.io` → сайт в корне (`/`);
+- любой другой репозиторий → `/<repo>/`.
+
+Локально `base` всегда `/`.
+
+## Деплой
+
+1. Settings → Pages → **Source: GitHub Actions**.
+2. Push в `main` — workflow соберёт и выложит сайт.
+3. Если репозиторий переименован в `bikhe.github.io`, сайт будет на
+   `https://bikhe.github.io/`, иначе — на `https://bikhe.github.io/portfolio/`.
+
+## Доступность и производительность
+
+- `prefers-reduced-motion`: без boot-экрана, Lenis и анимаций появления.
+- ASCII-сцена — canvas2d, пауза вне вьюпорта, DPR ≤ 2, ~40 fps.
+- На тач-устройствах нативный скролл.
+- Без аналитики и трекеров.

@@ -1,55 +1,92 @@
-import { useState } from 'react';
-import Footer from './components/Footer';
-import MatrixBackground from './components/MatrixBackground';
-import About from './pages/About';
-import Projects from './pages/Projects';
-import Skills from './pages/Skills';
-import './App.css';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { useEffect } from 'react'
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { BootOverlay } from './components/BootOverlay'
+import { Footer } from './components/Footer'
+import { Hud } from './components/Hud'
+import { getProject } from './data/projects'
+import { ScrollManager } from './lib/ScrollManager'
+import { useLenis } from './lib/useLenis'
+import { Archive } from './pages/Archive'
+import { Desktop } from './pages/Desktop'
+import { Home } from './pages/Home'
+import { NotFound } from './pages/NotFound'
+import { Work } from './pages/Work'
 
-type Page = 'about' | 'projects' | 'skills';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
 
-function App() {
-  const [page, setPage] = useState<Page>('about');
+const DEFAULT_TITLE = 'Иван Бихе — backend-разработчик'
 
-  const renderPage = () => {
-    switch (page) {
-      case 'about': return <About />;
-      case 'projects': return <Projects />;
-      case 'skills': return <Skills />;
+function TitleManager() {
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    if (pathname === '/') {
+      document.title = DEFAULT_TITLE
+      return
     }
-  };
 
-  return (
-    <div className="app">
-      <MatrixBackground />
-      <nav className="nav">
-        <button
-          className={`nav-logo ${page === 'about' ? 'active' : ''}`}
-          onClick={() => setPage('about')}
-        >
-          ~/bikhe
-        </button>
-        <div className="nav-links">
-          <button
-            className={`nav-link ${page === 'projects' ? 'active' : ''}`}
-            onClick={() => setPage('projects')}
-          >
-            проекты
-          </button>
-          <button
-            className={`nav-link ${page === 'skills' ? 'active' : ''}`}
-            onClick={() => setPage('skills')}
-          >
-            навыки
-          </button>
-        </div>
-      </nav>
-      <main className="main-content">
-        {renderPage()}
-      </main>
-      <Footer />
-    </div>
-  );
+    if (pathname.startsWith('/work/')) {
+      const project = getProject(pathname.split('/')[2] ?? '')
+      document.title = project ? `${project.title} — ${project.subtitle}` : 'Страница не найдена'
+      return
+    }
+
+    if (pathname === '/archive') {
+      document.title = 'Архив — Иван Бихе'
+      return
+    }
+
+    if (pathname === '/desktop') {
+      document.title = 'Рабочий стол — Иван Бихе'
+      return
+    }
+
+    document.title = 'Страница не найдена — Иван Бихе'
+  }, [pathname])
+
+  return null
 }
 
-export default App;
+function AnimatedRoutes() {
+  const location = useLocation()
+  const reduced = useReducedMotion()
+
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.main
+        key={location.pathname}
+        className="page"
+        initial={reduced ? false : { opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={reduced ? undefined : { opacity: 0, y: -6 }}
+        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <Routes location={location}>
+          <Route path="/" element={<Home />} />
+          <Route path="/work/:slug" element={<Work />} />
+          <Route path="/archive" element={<Archive />} />
+          <Route path="/desktop" element={<Desktop />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </motion.main>
+    </AnimatePresence>
+  )
+}
+
+function App() {
+  useLenis()
+
+  return (
+    <BrowserRouter basename={base}>
+      <BootOverlay />
+      <Hud />
+      <ScrollManager />
+      <TitleManager />
+      <AnimatedRoutes />
+      <Footer />
+    </BrowserRouter>
+  )
+}
+
+export default App

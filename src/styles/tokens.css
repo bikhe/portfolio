@@ -1,0 +1,28 @@
+:root {
+  color-scheme: dark;
+
+  --bg: #08090a;
+  --bg-2: #0b0d0f;
+  --panel: #0f1114;
+  --panel-2: #13161a;
+
+  --line: #1c2026;
+  --line-2: #2a2f37;
+
+  --text: #f2f2ef;
+  --muted: #a2a8b0;
+  --dim: #7a818b;
+
+  --amber: #ffb020;
+  --amber-soft: rgba(255, 176, 32, 0.14);
+  --ice: #7ce7ff;
+  --ok: #6ee7a0;
+
+  --mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans: 'Onest Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --shell: 1180px;
+  --pad: clamp(1.1rem, 4vw, 3.5rem);
+  --nav-h: 56px;
+}
