@@ -59,12 +59,15 @@ function routePages(): Plugin {
 
         const html = template
           .replace(/<title>[\s\S]*?<\/title>/, `<title>${title}</title>`)
-          .replace(/(<meta name="description" content=")[^"]*(")/, `$1${description}$2`)
-          .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${title}$2`)
-          .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${description}$2`)
-          .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`)
-          .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`)
-          .replace(/(<meta property="og:image" content=")[^"]*(")/, `$1${escapeHtml(absolute('og.png'))}$2`)
+          .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${description}$2`)
+          .replace(/(<meta\s+property="og:title"\s+content=")[^"]*(")/, `$1${title}$2`)
+          .replace(/(<meta\s+property="og:description"\s+content=")[^"]*(")/, `$1${description}$2`)
+          .replace(/(<meta\s+property="og:url"\s+content=")[^"]*(")/, `$1${url}$2`)
+          .replace(/(<link\s+rel="canonical"\s+href=")[^"]*(")/, `$1${url}$2`)
+          .replace(
+            /(<meta\s+property="og:image"\s+content=")[^"]*(")/,
+            `$1${escapeHtml(absolute('og.png'))}$2`,
+          )
 
         const file = join(dist, route.path, 'index.html')
         mkdirSync(dirname(file), { recursive: true })
