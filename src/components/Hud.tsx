@@ -30,7 +30,11 @@ export function Hud() {
 
         <nav className="hud-nav" aria-label="Основная навигация">
           <Link to="/#work">работы</Link>
-          <Link to="/archive" className={pathname === '/archive' ? 'is-active' : ''}>
+          <Link
+            to="/archive"
+            aria-current={pathname === '/archive' ? 'page' : undefined}
+            className={pathname === '/archive' ? 'is-active' : ''}
+          >
             архив
           </Link>
           <Link to="/#about">о себе</Link>

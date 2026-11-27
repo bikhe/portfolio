@@ -278,7 +278,7 @@ export function Home() {
               >
                 <Magnetic strength={5}>@krn64nt ↗</Magnetic>
               </a>
-              <button type="button" className="contact-copy" onClick={copyEmail}>
+              <button type="button" className="contact-copy" onClick={copyEmail} aria-live="polite">
                 {copied ? 'скопировано' : 'bikhe.i676@gmail.com ⧉'}
               </button>
             </div>

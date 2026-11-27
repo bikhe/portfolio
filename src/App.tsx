@@ -56,6 +56,8 @@ function AnimatedRoutes() {
     <AnimatePresence mode="wait" initial={false}>
       <motion.main
         key={location.pathname}
+        id="main-content"
+        tabIndex={-1}
         className="page"
         initial={reduced ? false : { opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
@@ -79,6 +81,9 @@ function App() {
 
   return (
     <BrowserRouter basename={base}>
+      <a className="skip-link" href="#main-content">
+        к содержанию
+      </a>
       <BootOverlay />
       <Hud />
       <ScrollManager />

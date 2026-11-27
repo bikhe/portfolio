@@ -1,3 +1,28 @@
+/* ---------- Skip link ---------- */
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 300;
+  padding: 0.6rem 0.9rem;
+  background: var(--amber);
+  color: #08090a;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  transform: translateY(-200%);
+  transition: transform 0.2s var(--ease);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+#main-content:focus {
+  outline: none;
+}
+
 /* ---------- HUD ---------- */
 
 .hud {

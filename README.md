@@ -38,9 +38,17 @@ scripts/
 
 ### Роутинг на GitHub Pages
 
-GitHub Pages не умеет SPA-fallback, поэтому `postbuild` копирует `index.html`
-в `404.html`. Прямой заход на `/work/letter` отдаёт 404-статус, но приложение
-рендерится по тому же URL.
+GitHub Pages не умеет SPA-fallback. Поэтому сборка пишет `index.html` для каждого
+известного маршрута (`/`, `/archive`, `/desktop`, `/work/:slug`) — они отдают
+200 и собственные `<title>`, description, canonical и OG-теги. Неизвестные пути
+получают `404.html` (копию оболочки), приложение рендерится по тому же URL.
+
+Список маршрутов живёт в `vite.config.ts` и собирается из `src/data/projects.ts`.
+
+### Соц-превью
+
+`public/og.png` — карточка 1200×630 для шаринга. Абсолютный URL подставляется
+на сборке с учётом `base`.
 
 ### Базовый путь
 

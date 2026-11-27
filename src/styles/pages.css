@@ -1177,6 +1177,26 @@
   margin-top: 1.6rem;
 }
 
+/* ---------- Touch feedback ---------- */
+
+@media (hover: none) {
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .project-card:active {
+    background: linear-gradient(90deg, var(--amber-soft), transparent 62%);
+  }
+
+  .arc-card:active {
+    border-color: var(--amber);
+  }
+
+  .repo-row:active {
+    background: rgba(255, 255, 255, 0.03);
+  }
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1024px) {
