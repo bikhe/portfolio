@@ -276,7 +276,7 @@ export function Home() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Magnetic strength={5}>@krn64nt ↗</Magnetic>
+                <Magnetic strength={5}>{telegram.handle} ↗</Magnetic>
               </a>
               <button type="button" className="contact-copy" onClick={copyEmail} aria-live="polite">
                 {copied ? 'скопировано' : 'bikhe.i676@gmail.com ⧉'}

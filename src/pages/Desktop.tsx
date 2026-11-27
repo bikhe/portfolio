@@ -21,7 +21,7 @@ const windows = [
   },
   {
     title: 'contact.txt',
-    lines: ['@krn64nt', 'bikhe.i676@gmail.com', 'github.com/bikhe'],
+    lines: ['@krnl64nt', 'bikhe.i676@gmail.com', 'github.com/bikhe'],
     note: 'написать',
     to: '/#contact',
   },

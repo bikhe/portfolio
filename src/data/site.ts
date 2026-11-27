@@ -9,7 +9,7 @@ export const profile = {
   status: 'открыт к стажировкам',
   education: 'НГИЭУ · 09.03.01 · 2 курс',
   contacts: [
-    { label: 'telegram', handle: '@krn64nt', href: 'https://t.me/krn64nt' },
+    { label: 'telegram', handle: '@krnl64nt', href: 'https://t.me/krnl64nt' },
     { label: 'github', handle: 'bikhe', href: 'https://github.com/bikhe' },
     { label: 'email', handle: 'bikhe.i676@gmail.com', href: 'mailto:bikhe.i676@gmail.com' },
     { label: 'vk', handle: 'kernel64dll', href: 'https://vk.com/kernel64dll' },
